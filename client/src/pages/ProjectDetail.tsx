@@ -1,12 +1,13 @@
 import { useRoute } from "wouter";
-import { PROJECTS } from "@/lib/constants";
+import { PROJECTS, PAINTS } from "@/lib/constants";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { PaintSwatch } from "@/components/ui/PaintSwatch";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Calendar, Tag, Edit3, Share2, MoreVertical, Plus } from "lucide-react";
+import { ArrowLeft, Calendar, Tag, Edit3, Share2, MoreVertical, Plus, Palette } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
+import { ImageAnnotator } from "@/components/ui/ImageAnnotator";
 
 export function ProjectDetail() {
   const [match, params] = useRoute("/project/:id");
@@ -18,66 +19,66 @@ export function ProjectDetail() {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      {/* Header Image */}
-      <div className="h-[40vh] relative group">
-        <img
-          src={project.coverImage}
-          alt={project.title}
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-        <Link href="/">
-          <a className="absolute top-6 left-6 z-10 w-10 h-10 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white hover:bg-black/60 transition-colors border border-white/10">
-            <ArrowLeft className="w-5 h-5" />
-          </a>
-        </Link>
-        <div className="absolute top-6 right-6 z-10 flex gap-2">
-            <Button variant="secondary" size="icon" className="rounded-full bg-black/40 backdrop-blur-md border border-white/10 hover:bg-black/60">
-                <Share2 className="w-4 h-4 text-white" />
-            </Button>
-            <Button variant="secondary" size="icon" className="rounded-full bg-black/40 backdrop-blur-md border border-white/10 hover:bg-black/60">
-                <MoreVertical className="w-4 h-4 text-white" />
-            </Button>
+      {/* Header Image with Annotation Ability */}
+      <div className="max-w-7xl mx-auto px-6 pt-6">
+        <div className="flex items-center gap-4 mb-6">
+            <Link href="/">
+                <a className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-foreground hover:bg-secondary transition-colors">
+                    <ArrowLeft className="w-5 h-5" />
+                </a>
+            </Link>
+            <h1 className="text-2xl font-display font-bold">Project Analysis</h1>
         </div>
-      </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+                <ImageAnnotator 
+                    src={project.coverImage} 
+                    alt={project.title} 
+                    availablePaints={PAINTS}
+                />
+            </div>
 
-      <div className="max-w-5xl mx-auto px-6 -mt-20 relative z-20">
-        <div className="bg-card rounded-xl border border-border shadow-xl p-6 md:p-8">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
-                <div>
-                    <div className="flex items-center gap-3 mb-2">
+            <div className="space-y-6">
+                <div className="bg-card rounded-xl border border-border shadow-xl p-6">
+                    <div className="flex items-center gap-3 mb-4">
                         <StatusBadge status={project.status} />
                         <span className="text-xs text-muted-foreground uppercase tracking-widest">{project.manufacturer}</span>
                     </div>
-                    <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground">{project.title}</h1>
-                    <p className="text-lg text-muted-foreground mt-1">{project.modelType}</p>
-                </div>
-                <div className="flex flex-col items-end gap-1">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Calendar className="w-4 h-4" />
-                        <span>Started {project.startedDate}</span>
+                    <h2 className="text-3xl font-display font-bold text-foreground mb-1">{project.title}</h2>
+                    <p className="text-lg text-muted-foreground mb-6">{project.modelType}</p>
+                    
+                    <div className="flex flex-col gap-3 py-4 border-y border-border">
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <Calendar className="w-4 h-4" />
+                            <span>Started {project.startedDate}</span>
+                        </div>
+                        <div className="text-xs text-muted-foreground opacity-60 italic">
+                            Last updated {project.lastUpdate}
+                        </div>
                     </div>
-                    <div className="text-xs text-muted-foreground opacity-60">
-                        Last updated {project.lastUpdate}
+                    
+                    <div className="mt-6">
+                        <div className="flex gap-2 flex-wrap">
+                            {project.tags.map(tag => (
+                                <div key={tag} className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/50 border border-border text-[10px] font-bold uppercase tracking-wider text-secondary-foreground">
+                                    <Tag className="w-3 h-3" />
+                                    {tag}
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div className="prose prose-invert max-w-none mb-8">
-                <p className="font-hand text-xl text-muted-foreground/90 leading-relaxed">
+                <div className="bg-card rounded-xl border border-border p-6 font-hand text-xl text-muted-foreground/90 leading-relaxed shadow-lg">
                     "{project.description}"
-                </p>
+                </div>
             </div>
+        </div>
+      </div>
 
-            <div className="flex gap-2 flex-wrap mb-8">
-                {project.tags.map(tag => (
-                    <div key={tag} className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/50 border border-border text-xs font-medium text-secondary-foreground">
-                        <Tag className="w-3 h-3" />
-                        {tag}
-                    </div>
-                ))}
-            </div>
-
+      <div className="max-w-7xl mx-auto px-6 mt-12 relative z-20">
+        <div className="bg-card rounded-xl border border-border shadow-xl p-6 md:p-8">
             <Tabs defaultValue="log" className="w-full">
                 <TabsList className="w-full justify-start border-b border-border bg-transparent p-0 h-auto gap-6 mb-6">
                     <TabsTrigger
@@ -185,5 +186,3 @@ export function ProjectDetail() {
     </div>
   );
 }
-
-import { Palette } from "lucide-react";
