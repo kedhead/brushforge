@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { LayoutDashboard, Palette, Book, PlusCircle } from "lucide-react";
+import logo from "@assets/paintpile-logo-main_1767279641751.png";
 
 export function MobileNav() {
   const [location] = useLocation();

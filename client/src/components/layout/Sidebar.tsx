@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { LayoutDashboard, Palette, Book, Settings, PlusCircle } from "lucide-react";
+import { LayoutDashboard, Palette, Book, PlusCircle } from "lucide-react";
+import logo from "@assets/paintpile-logo-main_1767279641751.png";
 
 export function Sidebar() {
   const [location] = useLocation();
@@ -14,11 +15,17 @@ export function Sidebar() {
   return (
     <aside className="hidden lg:flex flex-col w-64 h-screen border-r border-sidebar-border bg-sidebar text-sidebar-foreground fixed left-0 top-0 z-40">
       <div className="p-6">
-        <h1 className="text-2xl font-display font-bold tracking-wider text-sidebar-primary flex items-center gap-2">
-          <Palette className="w-6 h-6" />
-          CITADEL
-        </h1>
-        <p className="text-xs text-muted-foreground mt-1 tracking-widest uppercase">Painting Journal</p>
+        <Link href="/">
+          <a className="flex items-center gap-3 group transition-transform hover:scale-105">
+            <img src={logo} alt="PaintPile Logo" className="w-10 h-10 object-contain" />
+            <div className="flex flex-col">
+              <h1 className="text-xl font-display font-bold tracking-wider text-sidebar-primary leading-none">
+                PAINTPILE
+              </h1>
+              <p className="text-[10px] text-muted-foreground mt-1 tracking-widest uppercase">Painting Journal</p>
+            </div>
+          </a>
+        </Link>
       </div>
 
       <nav className="flex-1 px-4 space-y-2 mt-4">
