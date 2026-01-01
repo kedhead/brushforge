@@ -1,0 +1,124 @@
+Product Overview
+Design a painting journal web/mobile app for miniature hobbyists to document their painting projects, track paint colors & custom mixes, save progress photos, and build a searchable library of techniques (OSL, NMM, weathering, etc.).
+
+Key Screens to Design (Priority Order)
+1. Project Gallery / Dashboard
+
+Grid/card layout of miniature projects
+Each card shows: project thumbnail, miniature name, status badge (planning/in progress/completed), date started
+Filter bar: status, technique tags, date range
+Search bar for projects/paints
+"New Project" floating action button
+Empty state: welcoming illustration with "Start your first mini story"
+
+2. Project Detail View
+
+Hero image carousel (progress photos with dates)
+Project info card: miniature name, scale, manufacturer, status, dates
+Tabbed sections:
+
+Colors Used - Color swatches with brand/name, custom mix indicator
+Progress Log - Timeline of entries with photos and notes
+Techniques - Tags for OSL, NMM, drybrushing, etc.
+
+
+Edit/Delete project buttons
+
+3. Color Tracker/Paint Mixer
+
+Add paint interface: searchable dropdown (Citadel, Vallejo, Army Painter brands)
+Custom mix creator:
+
+Visual color wheel or palette
+Paint ratio sliders (e.g., "2 parts Mephiston Red + 1 part White Scar")
+Color swatch preview
+Save with custom name
+
+
+Paint usage tags: basecoat, layer, highlight, shade, glaze
+Display paint inventory (colors saved across all projects)
+
+4. New Project Creation Flow
+
+Step 1: Basic info (name, miniature type, scale, manufacturer)
+Step 2: Upload initial photo
+Step 3: Add starting colors (optional)
+Progress indicator at top
+Clean, wizard-style interface
+
+5. Progress Entry Modal
+
+Date picker (defaults to today)
+Photo upload (multiple)
+Session notes text area
+Technique tags (multi-select chips)
+Time spent (optional slider)
+"Save Entry" button
+
+
+User Flow Priorities
+
+New user → Create first project → Upload photo → Add colors → View gallery
+Returning user → Open project → Add progress entry → Browse past sessions
+Search flow → Find project by paint color used → View color recipes
+
+
+Design Considerations
+Target User Needs
+
+Quick capture - Painters want to log progress mid-session without fuss
+Visual focus - Photos are the hero; big, clear image galleries
+Reference browsing - Easy to find "how did I paint that sword glow?"
+Color accuracy - Paint swatches should be as true-to-life as possible
+Mobile-friendly - Often used on phone/tablet while at painting desk
+
+Visual Style Suggestions
+
+Color palette: Warm, creative tones (avoid sterile white backgrounds)
+
+Consider earthy tones, painter's palette aesthetic
+Accent colors for CTAs (maybe a vibrant miniature paint color like Citadel's blue or Vallejo's red)
+
+
+Typography: Clean, readable sans-serif for UI; optional handwritten font for journal feel
+Imagery: Photography-focused design, generous whitespace around images
+Icons: Paint brush, palette, color swatch, camera, tag icons
+
+Key Components Needed
+
+Color swatch component - Circular or square paint dot with brand label
+Project card - Thumbnail + metadata overlay
+Photo gallery/lightbox - Swipeable, zoomable image viewer
+Tag chips - Technique badges (OSL, NMM, etc.)
+Progress timeline - Vertical timeline with photos and dates
+Paint brand badges - Logos/colors for Citadel, Vallejo, Army Painter, etc.
+Status badges - Planning (gray), In Progress (blue), Completed (green)
+
+
+Responsive Breakpoints
+
+Mobile: 320-767px (single column, bottom nav)
+Tablet: 768-1023px (2-column grid)
+Desktop: 1024px+ (3-4 column grid, sidebar nav)
+
+
+Inspiration Keywords
+
+Pinterest board aesthetic
+Photography portfolio
+Recipe book app
+Artist sketchbook
+Craft journal
+Museum gallery interface
+
+
+Optional: Dark Mode Consideration
+Many painters work with desk lamps at night - dark mode could reduce eye strain while referencing past work.
+
+Accessibility Notes
+
+High contrast for paint color labels
+Alt text for all project images
+Keyboard navigation for all flows
+Touch targets minimum 44x44px
+
